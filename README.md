@@ -1,10 +1,12 @@
-# IA-Tracker — Reporte de inversión inmobiliaria
+# IA-Tracker — precios de vivienda por barrio (Eje Cafetero)
 
-Reporte estático autogenerado con datos reales de portales inmobiliarios
-(Fincaraiz + Ciencuadras) para **Manizales y Villamaría, Caldas**.
+Página estática con la mediana del precio por m² y de la rentabilidad bruta
+estimada, barrio por barrio, en Manizales y Villamaría, Pereira y Dosquebradas,
+y Armenia. Se calcula a partir de avisos de venta y arriendo publicados en
+internet y no incluye avisos individuales.
 
-**Ver el reporte:** https://jsebgiraldo.github.io/ia-tracker-reporte/
+**Ver la página:** https://jsebgiraldo.github.io/ia-tracker-reporte/
 
-Incluye subvaloración por barrio, cap rate real, estrato/afinidad y modo por
-perfil (inversionista / comprador / arrendatario). Generado por el proyecto
-privado IA-Tracker. No es asesoría financiera.
+Se actualiza cada semana con GitHub Actions; el código está en un repositorio privado.
+
+Proyecto personal de análisis de datos. No es asesoría financiera.

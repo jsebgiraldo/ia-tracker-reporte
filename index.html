@@ -1,56 +1,83 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA-Tracker — Reportes de inversión inmobiliaria del Eje Cafetero</title>
+<title>IA-Tracker — Precios de vivienda por barrio en el Eje Cafetero</title>
+<meta name="description" content="Proyecto personal de análisis de datos: mediana del precio por m² y de la rentabilidad bruta estimada, barrio por barrio, en Manizales, Villamaría, Pereira, Dosquebradas y Armenia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IA-Tracker · Precios de vivienda por barrio en el Eje Cafetero">
+<meta property="og:description" content="Proyecto personal de análisis de datos: mediana del precio por m² y de la rentabilidad bruta estimada, barrio por barrio, en Manizales, Villamaría, Pereira, Dosquebradas y Armenia.">
+<meta property="og:url" content="https://jsebgiraldo.github.io/ia-tracker-reporte/">
+<meta property="og:image" content="https://jsebgiraldo.github.io/ia-tracker-reporte/tarjeta.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{--ground:#F6F8F6;--panel:#fff;--ink:#17241F;--muted:#5C6B63;
     --accent:#0E5C48;--border:#DBE3DD;--soft:#EAF0EC}
+  @media (prefers-color-scheme:dark){:root{--ground:#0F1714;--panel:#16211C;--ink:#E4ECE7;
+    --muted:#9DB0A6;--accent:#5FC3A2;--border:#2A3A33;--soft:#1C2A24}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--ground);color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
-  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--accent);font-weight:700}
-  h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    font-weight:600;font-size:38px;line-height:1.12;margin:.35rem 0 .5rem;text-wrap:balance}
-  .sub{color:var(--muted);font-size:16px;max-width:58ch}
-  .cards{display:grid;gap:16px;margin-top:36px}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 16px 72px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;
+    font-size:34px;line-height:1.15;margin:.35rem 0 .5rem;text-wrap:balance}
+  h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;
+    font-size:24px;margin:40px 0 8px}
+  .sub{color:var(--muted);font-size:15px;max-width:64ch}
+  .kpis{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 14px}
+  .kpi{background:var(--soft);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--muted)}
+  .kpi b{display:block;color:var(--ink);font-size:18px}
+  .tabla{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:9px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  tr.otros td{color:var(--muted);font-style:italic}
+  a{color:var(--accent)}
+  .back{font-size:14px;text-decoration:none}
+  .cards{display:grid;gap:16px;margin-top:32px}
   a.card{display:flex;justify-content:space-between;align-items:center;gap:18px;
     background:var(--panel);border:1px solid var(--border);border-radius:14px;
-    padding:22px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+    padding:20px 24px;text-decoration:none;color:var(--ink)}
   a.card:hover{border-color:var(--accent)}
-  .region{font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--accent);font-weight:700}
-  .cities{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:24px;font-weight:600}
+  .region{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .cities{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:22px;font-weight:600}
   .stats{color:var(--muted);font-size:13px;margin-top:4px}
   .go{color:var(--accent);font-weight:700;white-space:nowrap}
-  footer{margin-top:48px;color:var(--muted);font-size:12px;
-    border-top:1px solid var(--border);padding-top:16px}
+  footer{margin-top:48px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:16px}
+  @media (max-width:560px){
+    h1{font-size:27px} h2{font-size:21px}
+    th,td{padding:8px 7px;font-size:13px} th{white-space:normal;font-size:11px}
+    .kpi{padding:7px 11px} .kpi b{font-size:16px}
+    a.card{padding:16px 18px} .cities{font-size:19px}
+  }
 </style></head><body><div class="wrap">
   <div class="eyebrow">IA-Tracker · Eje Cafetero</div>
-  <h1>Reportes de inversión inmobiliaria</h1>
-  <p class="sub">Propiedades scrapeadas en vivo de portales inmobiliarios, con
-     subvaloración por barrio, cap rate validado con arriendos reales del sector,
-     estrato y perfiles (inversionista · comprador · arrendatario). Un reporte por región.</p>
+  <h1>Precios de vivienda por barrio</h1>
+  <p class="sub">Mediana del precio por m² y de la rentabilidad bruta estimada, barrio por
+     barrio, calculadas a partir de avisos de venta y arriendo publicados en internet.
+     Una página por región; no se publican avisos individuales.</p>
   <div class="cards">
     <a class="card" href="manizales.html">
       <div><div class="region">Caldas</div>
         <div class="cities">Manizales y Villamaría</div>
-        <div class="stats">1371 propiedades · actualizado 2026-12-27 09:05</div></div>
-      <div class="go">Ver reporte →</div>
+        <div class="stats">1.371 avisos · 64 barrios · actualizado 2026-12-27</div></div>
+      <div class="go">Ver barrios →</div>
     </a>
     <a class="card" href="risaralda.html">
       <div><div class="region">Risaralda</div>
         <div class="cities">Pereira y Dosquebradas</div>
-        <div class="stats">1718 propiedades · actualizado 2026-12-27 09:10</div></div>
-      <div class="go">Ver reporte →</div>
+        <div class="stats">1.718 avisos · 58 barrios · actualizado 2026-12-27</div></div>
+      <div class="go">Ver barrios →</div>
     </a>
     <a class="card" href="quindio.html">
       <div><div class="region">Quindío</div>
         <div class="cities">Armenia</div>
-        <div class="stats">800 propiedades · actualizado 2026-12-27 09:12</div></div>
-      <div class="go">Ver reporte →</div>
+        <div class="stats">800 avisos · 25 barrios · actualizado 2026-12-27</div></div>
+      <div class="go">Ver barrios →</div>
     </a>
   </div>
-  <footer>Generado automáticamente por IA-Tracker · datos de Fincaraiz y Ciencuadras ·
-    no es asesoría financiera · actualizado 2026-12-27 09:12</footer>
+  <footer>IA-Tracker · proyecto personal de análisis de datos · no es asesoría financiera ·
+    actualizado 2026-12-27</footer>
 </div></body></html>
